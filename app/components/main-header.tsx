@@ -12,7 +12,7 @@ const skills = [
 
 export default function Hero() {
   return (
-    <section>
+    <main className="mx-auto grid min-h-[calc(100vh-66px)] max-w-7xl items-center gap-12 px-6 py-12 lg:grid-cols-[1.15fr_.85fr] lg:py-0">
       {/* Text */}
       <section>
         <p className="rise text-sm text-muted" style={{ animationDelay: "50ms" }}>
@@ -86,13 +86,13 @@ export default function Hero() {
 
       {/* Photo */}
       <section
-          aria-label="Profile photo"
-          className="rise relative mx-auto w-full max-w-[240px] sm:max-w-[320px] lg:max-w-[460px]"
-          style={{ animationDelay: "300ms" }}
-        >
+        aria-label="Profile photo"
+        className="rise relative mx-auto w-full max-w-[460px]"
+        style={{ animationDelay: "300ms" }}
+      >
         <div
           aria-hidden="true"
-          className="absolute -inset-6 lg:-inset-16"
+          className="absolute -inset-16"
           style={{
             background:
               "radial-gradient(closest-side, rgba(110,231,135,.22), transparent 70%)",
@@ -125,7 +125,7 @@ export default function Hero() {
               alt="Portrait of Ruturaj"
               fill
               priority
-             sizes="(min-width: 1024px) 460px, (min-width: 640px) 320px, 240px"
+              sizes="(min-width: 1024px) 400px, 80vw"
               className="object-cover"
             />
             {/* Edge vignette to blend the bright photo into the dark page */}
@@ -136,12 +136,12 @@ export default function Hero() {
             />
           </div>
 
-          <div className="relative z-10 mx-auto mt-6 flex w-fit items-center gap-2.5 rounded-full border border-[#2c3a50] bg-[#0d1117] px-4 py-2 text-xs font-medium shadow-xl lg:absolute lg:-bottom-3 lg:left-2 lg:mx-0 lg:mt-0">
+          <div className="absolute -bottom-3 left-2 flex items-center gap-2.5 rounded-full border border-[#2c3a50] bg-panel px-4 py-2 text-xs font-medium shadow-xl">
             <span className="dot h-2.5 w-2.5 rounded-full bg-green" />
             Available for work
           </div>
         </div>
       </section>
-    </section>
+    </main>
   );
 }
