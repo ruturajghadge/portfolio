@@ -1,6 +1,7 @@
 "use client";
  
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { RUN_COMMAND_EVENT } from "../lib/terminal";
  
 /* ------------------------------------------------------------------ */
 /*  YOUR DETAILS                                                       */
@@ -8,9 +9,9 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
  
 const PROFILE = {
   email: "ruturajgha@gmail.com",
-  github: "https://github.com/yourusername", // TODO: put your real GitHub URL
+  github: "https://github.com/ruturajghadge",
   linkedin: "https://linkedin.com/in/ruturaj-ghadge-444b6220a",
-  resume: "/resume.pdf", // save your resume PDF as public/resume.pdf
+  resume: "/Ruturaj-CV.pdf", // keep your CV at public/Ruturaj-CV.pdf
 };
  
 /* ------------------------------------------------------------------ */
@@ -216,9 +217,9 @@ const fileSystem: Record<string, string[]> = {
     "    Responsive websites, 30% faster load time",
     "",
     "03. Developer Portfolio",
-    "    Personal portfolio built with React.js",
+    "    Personal portfolio built with Next.js and Tailwind",
     "",
-    "Explore the Projects section for more details.",
+    "More on GitHub: github.com/ruturajghadge",
   ],
  
   education: [
@@ -360,7 +361,7 @@ export default function ExperienceTerminal() {
           "experience/",
           "projects/",
           "skills/",
-          "resume.pdf",
+          "Ruturaj-CV.pdf",
         ];
  
       case "pwd":
@@ -402,7 +403,7 @@ export default function ExperienceTerminal() {
  
       case "cat resume":
         window.open(PROFILE.resume, "_blank");
-        return ["Opening resume.pdf ..."];
+        return ["Opening Ruturaj-CV.pdf ..."];
  
       case "git log":
         return [
@@ -472,6 +473,63 @@ export default function ExperienceTerminal() {
     setSuggestions(false);
   };
  
+  // AUTO-TYPE A COMMAND (fired by the navbar and the hero button)
+  const executeRef = useRef(executeCommand);
+  const typingRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    executeRef.current = executeCommand;
+  });
+
+  useEffect(() => {
+    const stopTyping = () => {
+      if (typingRef.current) clearTimeout(typingRef.current);
+    };
+
+    const onRun = (event: Event) => {
+      const command = (event as CustomEvent<string>).detail;
+      stopTyping();
+      setSuggestions(false);
+      setHistoryIndex(-1);
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (reduceMotion) {
+        executeRef.current(command);
+        return;
+      }
+
+      setInput("");
+      let typed = 0;
+
+      const typeNext = () => {
+        typed += 1;
+        setInput(command.slice(0, typed));
+
+        if (typed < command.length) {
+          typingRef.current = setTimeout(typeNext, 55);
+        } else {
+          // short pause, then "press Enter"
+          typingRef.current = setTimeout(
+            () => executeRef.current(command),
+            400
+          );
+        }
+      };
+
+      // wait for the page to finish scrolling to the terminal
+      typingRef.current = setTimeout(typeNext, 600);
+    };
+
+    window.addEventListener(RUN_COMMAND_EVENT, onRun);
+    return () => {
+      window.removeEventListener(RUN_COMMAND_EVENT, onRun);
+      stopTyping();
+    };
+  }, []);
+
   // KEYBOARD INTERACTIONS
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
@@ -582,7 +640,8 @@ export default function ExperienceTerminal() {
  
         {/* TERMINAL WINDOW */}
         <div
-          className="overflow-hidden rounded-xl border border-[#30363d] bg-[#0d1117] shadow-2xl"
+          id="terminal"
+          className="scroll-mt-24 overflow-hidden rounded-xl border border-[#30363d] bg-[#0d1117] shadow-2xl"
           onClick={() => inputRef.current?.focus()}
         >
           {/* TERMINAL TITLE BAR */}
@@ -737,7 +796,10 @@ export default function ExperienceTerminal() {
       </div>
  
       {/* CONTACT CTA */}
-      <div className="flex flex-col items-center border-b border-[#21262d] px-6 py-8 text-center">
+      <div
+        id="contact"
+        className="flex scroll-mt-24 flex-col items-center border-b border-[#21262d] px-6 py-8 text-center"
+      >
         <p className="mb-4 font-mono text-sm text-[#8b949e]">
           {"// let's build something together"}
         </p>
@@ -752,7 +814,7 @@ export default function ExperienceTerminal() {
  
       {/* FOOTER */}
       <footer className="flex flex-col justify-between gap-3 px-1 py-5 font-mono text-xs text-[#8b949e] sm:flex-row sm:items-center">
-        <p>{"// built with React.js and Tailwind"}</p>
+        <p>{"// built with Next.js and Tailwind"}</p>
  
         <div className="flex gap-4">
           <a
