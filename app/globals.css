@@ -1,23 +1,19 @@
 @import "tailwindcss";
+
+/* Custom colours used by classes like text-green, bg-ink, border-line.
+   Tailwind v4 needs them declared here. */
+@theme {
+  --color-ink: #0a0e16;
+  --color-panel: #121a27;
+  --color-line: #1f2a3a;
+  --color-muted: #8b98ab;
+  --color-green: #6ee787;
+  --color-blue: #79c0ff;
+  --color-purple: #d2a8ff;
+}
+
 html, body { overflow-x: clip; }
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 body {
   background-color: #0a0e16;
   color: #e8eef6;
