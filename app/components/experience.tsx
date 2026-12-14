@@ -200,7 +200,7 @@ const fileSystem: Record<string, string[]> = {
     "Practices   : Component-based architecture, unit testing,",
     "              performance optimization, Agile delivery",
     "",
-    "Learning    : React.js, Redux, Next.js",
+    "Learning    : React.js, Redux, Next.js, Angular",
     "",
     "Primary professional stack: Vue.js, Nuxt.js, Node.js",
   ],
@@ -248,7 +248,7 @@ const fileSystem: Record<string, string[]> = {
     "I like owning features end to end, from requirements",
     "to production support.",
     "",
-    "Currently learning React.js, Redux and Next.js.",
+    "Currently learning React.js, Redux, Next.js and Angular.",
   ],
  
   contact: [
@@ -273,8 +273,8 @@ const gitCommits = [
   {
     hash: "learning",
     branch: "side-branch",
-    message: "Learning the React ecosystem",
-    detail: "React.js | Redux | Next.js",
+    message: "Learning React and Angular",
+    detail: "React.js | Redux | Next.js | Angular",
   },
   {
     hash: "2022-08",
@@ -379,7 +379,7 @@ export default function ExperienceTerminal() {
           "Location   : Pune, India",
           `Experience : ${formatSpan(monthsBetween(careerStart, today()))}`,
           "Stack      : Vue.js, Nuxt.js, TypeScript, Node.js",
-          "Learning   : React.js, Redux, Next.js",
+          "Learning   : React.js, Redux, Next.js, Angular",
           "Status     : Open to new opportunities",
         ];
  
